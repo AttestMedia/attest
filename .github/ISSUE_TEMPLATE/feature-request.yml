@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an improvement, destination preset, or workflow upgrade for Attest.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What workflow problem does this solve?
+      description: Tell us what slows you down when clipping, editing, or sharing highlights.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested solution
+      description: How would you like Attest to handle it while staying light and local-first?
+    validations:
+      required: false

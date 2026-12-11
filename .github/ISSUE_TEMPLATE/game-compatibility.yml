@@ -1,0 +1,36 @@
+name: Game compatibility report
+description: Report capture, HDR, anti-cheat, or audio routing behaviour for a specific Windows 11 game.
+title: "[Game]: "
+labels: ["game-compat"]
+body:
+  - type: input
+    id: game
+    attributes:
+      label: Game title & launcher
+      placeholder: "e.g. Valorant (Riot), CS2 (Steam), Apex Legends (EA)"
+    validations:
+      required: true
+  - type: dropdown
+    id: display_mode
+    attributes:
+      label: Display mode
+      options:
+        - Borderless Windowed
+        - Fullscreen Exclusive
+        - Windowed
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Attest version, Windows 11 build, and GPU
+      placeholder: "e.g. Attest 1.3.3, Win11 24H2, RTX 4070"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Describe whether capture armed, recovered after Alt-Tab/DRM, and captured game/Discord audio cleanly.
+    validations:
+      required: true

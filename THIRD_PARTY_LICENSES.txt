@@ -1,0 +1,24 @@
+Attest v1.3.3 - Third-Party Notices
+
+1. FFmpeg (LGPL v3.0 shared build)
+   Bundled version: ffmpeg version n7.1.1 Copyright (c) 2000-2025 the FFmpeg developers
+   Attest invokes FFmpeg (bin\ffmpeg.exe and bin\ffprobe.exe) as external processes under the GNU Lesser General Public License v3.0 (LGPL-3.0).
+   No GPL components (--enable-gpl, --enable-libx264, --enable-libx265) are bundled.
+   You may replace the LGPL FFmpeg shared DLLs/binaries in the installation's bin\ folder with your own ABI-compatible LGPL build (or on read-only packaged installs such as Microsoft Store MSIX, point the ATTEST_FFMPEG_PATH environment variable to your replacement LGPL FFmpeg folder or ffmpeg.exe).
+   Full licence texts are installed alongside this notice:
+     - LICENSE.LGPL-3.0.txt (GNU Lesser General Public License v3.0)
+     - LICENSE.GPL-3.0.txt  (GNU General Public License v3.0, incorporated by reference into LGPL-3.0)
+   Corresponding source for this tailored LGPL v3.0 build:
+     - FFmpeg n7.1.1 (commit db69d06eee, https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/db69d06eee)
+     - License: GNU LGPL v3.0 (--enable-version3 --disable-gpl --disable-nonfree --enable-shared --disable-network)
+     - Bundled LGPL-3.0-compatible static libraries:
+       * zlib v1.3.1 (Zlib), nv-codec-headers n12.2.72.0 (MIT), AMD AMF v1.4.35 (MIT),
+         Intel libvpl v2.13.0 (MIT), OpenH264 v2.5.0 (BSD-2-Clause),
+         SVT-AV1 v2.3.0 (BSD-3-Clause Clear), dav1d 1.5.0 (BSD-2-Clause),
+         libwebp v1.5.0 (BSD-3-Clause), zimg release-3.0.5 (WTFPL)
+     - Build script: src/scripts/build-minimal-ffmpeg-lgpl.sh (cross-compiled with x86_64-w64-mingw32-gcc-posix)
+   Written offer (LGPL-3.0 Section 4(d)): AttestMedia will supply the complete Corresponding
+   Source and build script for this exact FFmpeg build on request for three years from the release date (support@attest.media).
+
+2. Rust crates (MIT / Apache-2.0 / BSD / Zlib / Unicode-3.0)
+   eframe / egui, windows-rs, ed25519-dalek, rusqlite (bundled SQLite public domain), serde, chrono, clap, base64.

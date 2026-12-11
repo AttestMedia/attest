@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a crash, capture issue, audio issue, or export problem in Attest.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Attest version
+      placeholder: "e.g. 1.3.3 (Installer, Portable ZIP, WinGet, or Microsoft Store)"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows 11 build & GPU
+      placeholder: "e.g. Windows 11 24H2 (26100), RTX 4070 / RX 7800 XT / Intel Arc"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and the exact steps to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What did you expect to happen instead?
+    validations:
+      required: false
