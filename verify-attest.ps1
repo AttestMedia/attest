@@ -146,8 +146,8 @@ if ($DaemonPath) {
     $bannedDlls  = @("winhttp", "ws2_32", "wininet", "mswsock", "dnsapi", "urlmon", "webview2")
     $bannedFuncs = @("SetWindowsHookExA", "SetWindowsHookExW")
 
-    $hitDlls  = @($pe.Dlls | Where-Object { $n = $_.ToLowerInvariant(); ($bannedDlls | Where-Object { $n -like "*$_*" }).Count -gt 0 })
-    $hitFuncs = @($pe.Functions | Where-Object { $f = $_; ($bannedFuncs | Where-Object { $f -like "*$_*" }).Count -gt 0 })
+    $hitDlls  = @($pe.Dlls | Where-Object { $n = $_.ToLowerInvariant(); @($bannedDlls | Where-Object { $n -like "*$_*" }).Count -gt 0 })
+    $hitFuncs = @($pe.Functions | Where-Object { $f = $_; @($bannedFuncs | Where-Object { $f -like "*$_*" }).Count -gt 0 })
 
     Write-Host ""
     Write-Host "Network / WebView2 DLLs : $(if ($hitDlls.Count -eq 0) { '0 (ABSENT)' } else { $hitDlls -join ', ' })"
